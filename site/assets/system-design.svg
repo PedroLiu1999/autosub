@@ -1,0 +1,158 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="autosub-system-design-title autosub-system-design-desc">
+  <title id="autosub-system-design-title">Autosub v1 System Design</title>
+  <desc id="autosub-system-design-desc">Three-crate Rust architecture showing CLI and egui desktop interfaces feeding media sources through ffmpeg decoding, silence-boundary chunking, local GGUF transcription, and multi-format atomic output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+  <!-- 2. Zones -->
+  <rect x="40" y="196" width="184" height="256" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <rect x="52" y="200" width="72" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="88" y="209" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">INTERFACES</text>
+
+  <rect x="304" y="60" width="680" height="516" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <rect x="316" y="64" width="88" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="360" y="73" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">AUTOSUB-CORE</text>
+
+  <!-- 3. Arrows (drawn before nodes) -->
+  <!-- autosub-cli -> MediaDecoder -->
+  <path d="M 212,268 H 256 Q 264,268 264,276 V 308 Q 264,316 272,316 H 324" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="230" y="248" width="68" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="264" y="257" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MEDIA SOURCE</text>
+
+  <!-- autosub-gui -> MediaDecoder -->
+  <path d="M 212,388 H 256 Q 264,388 264,380 V 348 Q 264,340 272,340 H 324" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="230" y="396" width="68" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="264" y="405" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MEDIA SOURCE</text>
+
+  <!-- MediaDecoder -> AudioChunker -->
+  <line x1="484" y1="328" x2="564" y2="328" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="490" y="308" width="68" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="524" y="317" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AUDIO STREAM</text>
+
+  <!-- AudioChunker -> Transcriber -->
+  <line x1="724" y1="328" x2="804" y2="328" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+  <rect x="728" y="308" width="72" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="764" y="317" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SPEECH CHUNKS</text>
+
+  <!-- Model Cache -> Transcriber -->
+  <line x1="884" y1="172" x2="884" y2="288" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
+  <rect x="892" y="224" width="68" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="926" y="233" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GGUF WEIGHTS</text>
+
+  <!-- Transcriber -> Cue & Formatters -->
+  <line x1="884" y1="368" x2="884" y2="468" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+  <rect x="892" y="412" width="60" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="922" y="421" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WORD SPANS</text>
+
+  <!-- Cue & Formatters -> Atomic Output -->
+  <line x1="964" y1="508" x2="1080" y2="508" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="986" y="488" width="72" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="1022" y="497" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SRT, VTT, TXT</text>
+
+  <!-- 4. Nodes -->
+  <!-- autosub-cli (input) -->
+  <rect x="52" y="228" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="228" width="160" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+  <rect x="60" y="234" width="28" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+  <text x="74" y="243" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">CLI</text>
+  <text x="132" y="270" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">autosub-cli</text>
+  <text x="132" y="286" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">headless · clap</text>
+
+  <!-- autosub-gui (input) -->
+  <rect x="52" y="348" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="348" width="160" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+  <rect x="60" y="354" width="28" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+  <text x="74" y="363" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">GUI</text>
+  <text x="132" y="390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">autosub-gui</text>
+  <text x="132" y="406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">egui / eframe</text>
+
+  <!-- MediaDecoder (backend) -->
+  <rect x="324" y="288" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="324" y="288" width="160" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="332" y="294" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+  <text x="350" y="303" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TRAIT</text>
+  <text x="404" y="330" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MediaDecoder</text>
+  <text x="404" y="346" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ffmpeg · 16 kHz PCM</text>
+
+  <!-- AudioChunker (backend) -->
+  <rect x="564" y="288" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="564" y="288" width="160" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="572" y="294" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+  <text x="588" y="303" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+  <text x="644" y="330" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AudioChunker</text>
+  <text x="644" y="346" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">≤30s silence split</text>
+
+  <!-- Transcriber (focal) -->
+  <rect x="804" y="288" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="804" y="288" width="160" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+  <rect x="812" y="294" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.40)" stroke-width="0.8"/>
+  <text x="830" y="303" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TRAIT</text>
+  <text x="884" y="330" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Transcriber</text>
+  <text x="884" y="346" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">transcribe_cpp · GGUF</text>
+
+  <!-- Model Cache (store) -->
+  <rect x="804" y="92" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="804" y="92" width="160" height="80" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="812" y="98" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+  <text x="830" y="107" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+  <text x="884" y="134" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Model Cache</text>
+  <text x="884" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OS cache · HF download</text>
+
+  <!-- Cue & Formatters (backend) -->
+  <rect x="804" y="468" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="804" y="468" width="160" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="812" y="474" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+  <text x="828" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+  <text x="884" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cue &amp; Formatters</text>
+  <text x="884" y="526" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CJK width · SRT/VTT/Txt</text>
+
+  <!-- Atomic Output (store) -->
+  <rect x="1080" y="468" width="160" height="80" rx="6" fill="#f5f5f5"/>
+  <rect x="1080" y="468" width="160" height="80" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="1088" y="474" width="32" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+  <text x="1104" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">DISK</text>
+  <text x="1160" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Atomic Output</text>
+  <text x="1160" y="526" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">temp + rename · no-clobber</text>
+
+  <!-- 5. Editorial callout -->
+  <text x="324" y="492" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif">Only MediaDecoder &amp; Transcriber cross external I/O boundaries —</text>
+  <text x="324" y="512" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif">keeping the core pipeline deterministic and testable with fakes.</text>
+
+  <!-- 6. Legend strip -->
+  <line x1="40" y1="644" x2="1240" y2="644" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <text x="40" y="668" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEGEND</text>
+
+  <!-- Focal -->
+  <rect x="120" y="658" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="144" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Focal</text>
+
+  <!-- Core / Trait -->
+  <rect x="240" y="658" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="264" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Core / Trait</text>
+
+  <!-- Interface -->
+  <rect x="400" y="658" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+  <text x="424" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Interface</text>
+
+  <!-- Cache / Disk -->
+  <rect x="548" y="658" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <text x="572" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Cache / Disk</text>
+
+  <!-- Primary path -->
+  <line x1="704" y1="664" x2="736" y2="664" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+  <text x="744" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Primary path</text>
+
+  <!-- Pipeline flow -->
+  <line x1="876" y1="664" x2="908" y2="664" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="916" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Pipeline flow</text>
+
+  <!-- Model load -->
+  <line x1="1060" y1="664" x2="1092" y2="664" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
+  <text x="1100" y="667" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Model load</text>
+</svg>
