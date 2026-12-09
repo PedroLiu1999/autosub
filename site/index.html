@@ -964,18 +964,6 @@ code, pre {
   transform: scaleX(0.38);
 }
 
-.scroll-progress {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 3px;
-  z-index: 60;
-  background: var(--color-brand);
-  transform-origin: left center;
-  transform: scaleX(0);
-  pointer-events: none;
-}
-
 /* Table in Download tab */
 .table-wrap {
   overflow-x: auto;
@@ -1111,7 +1099,6 @@ th {
   </style>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -1922,15 +1909,10 @@ const bounce = prefersReducedMotion ? 0 : 0.35;
 const duration = prefersReducedMotion ? 0.18 : 0.42;
 
 try {
-  const { animate, hover, press, inView, scroll, stagger } = await import(
+  const { animate, hover, press, inView, stagger } = await import(
     'https://cdn.jsdelivr.net/npm/motion@12/+esm'
   );
   motionAnimate = animate;
-
-  const progressBar = document.querySelector('.scroll-progress');
-  if (progressBar) {
-    scroll(animate(progressBar, { transform: ['scaleX(0)', 'scaleX(1)'] }, { ease: 'linear' }));
-  }
 
   const waveformBars = document.querySelectorAll('.waveform span');
   if (waveformBars.length) {
@@ -2024,24 +2006,6 @@ try {
       }
     };
   });
-
-  const guiBar = document.querySelector('.gui-progress-bar');
-  if (guiBar) {
-    animate(
-      guiBar,
-      { transform: ['scaleX(0.15)', 'scaleX(0.92)', 'scaleX(0.15)'] },
-      { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
-    );
-  }
-
-  const chunkStatus = document.getElementById('gui-chunk-status');
-  if (chunkStatus) {
-    let chunk = 4;
-    setInterval(() => {
-      chunk = (chunk % 12) + 1;
-      chunkStatus.textContent = `Chunk ${chunk}/12`;
-    }, 900);
-  }
 
   inView(
     '.gui-mockup',
