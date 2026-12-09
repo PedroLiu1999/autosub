@@ -346,10 +346,7 @@ fn needs_space(prev: &str, next: &str) -> bool {
     let Some(next_char) = next.chars().next() else {
         return false;
     };
-    if is_closing_or_punct(next_char) || is_cjk_or_wide(prev_char) || is_cjk_or_wide(next_char) {
-        return false;
-    }
-    true
+    !(is_closing_or_punct(next_char) || is_cjk_or_wide(prev_char) || is_cjk_or_wide(next_char))
 }
 
 fn wrap_spans(spans: &[&WordSpan], max_line_chars: usize) -> Vec<String> {

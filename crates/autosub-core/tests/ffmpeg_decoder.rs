@@ -15,6 +15,9 @@ fn temp_test_dir(name: &str) -> PathBuf {
 }
 
 #[cfg(unix)]
+static SCRIPT_EXEC_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(unix)]
 fn write_executable_script(dir: &std::path::Path, name: &str, body: &str) -> PathBuf {
     use std::io::Write;
     use std::os::unix::fs::PermissionsExt;
@@ -59,6 +62,7 @@ fn missing_explicit_ffmpeg_path_returns_actionable_error() {
 #[cfg(unix)]
 #[test]
 fn explicit_ffmpeg_decodes_16khz_mono_f32_pcm_and_passes_audio_track() {
+    let _guard = SCRIPT_EXEC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = temp_test_dir("fake-ffmpeg-pcm");
     let media = dir.join("multi_track.mkv");
     fs::write(&media, b"fake").expect("write media");
@@ -96,6 +100,7 @@ esac
 #[cfg(unix)]
 #[test]
 fn invalid_audio_track_surfaces_clear_stream_index_error() {
+    let _guard = SCRIPT_EXEC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = temp_test_dir("invalid-track");
     let media = dir.join("single_track.mp4");
     fs::write(&media, b"fake").expect("write media");
