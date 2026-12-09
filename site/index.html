@@ -16,19 +16,1075 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Autosub: Offline subtitles and transcripts">
   <meta property="og:description" content="Create SRT, WebVTT, and plain-text transcripts from local video and audio files on your own computer.">
-  <meta property="og:url" content="https://pedroliu1999.github.io/autosub/">
 
-  <link rel="icon" href="./favicon.ico" sizes="48x48">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="manifest" href="./site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg transform='translate(-18.25 -21.76) scale(1.17)'%3E%3Cpath fill='%232454FF' d='M 80 44 A 38 38 0 0 0 42 82 A 38 38 0 0 0 80 120 C 78 156, 54 186, 20 202 L 32 212 C 86 198, 118 152, 118 82 A 38 38 0 0 0 80 44 Z'/%3E%3Cpath fill='%232454FF' d='M 192 44 A 38 38 0 0 0 154 82 A 38 38 0 0 0 192 120 C 190 156, 166 186, 132 202 L 144 212 C 198 198, 230 152, 230 82 A 38 38 0 0 0 192 44 Z'/%3E%3C/g%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <style>
+:root {
+  color-scheme: light dark;
 
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./main.js"></script>
+  --bg-light: #FFFFFF;
+  --bg-dark: #111318;
+  --surface-light: #F4F6FB;
+  --surface-dark: #1A1E27;
+  --surface-elevated-light: #FFFFFF;
+  --surface-elevated-dark: #212632;
+  --border-light: #DCE2F0;
+  --border-dark: #2E3444;
+  --text-light: #111318;
+  --text-dark: #FFFFFF;
+  --muted-light: #4A5568;
+  --muted-dark: #A5AEC0;
+  --brand-light: #2454FF;
+  --brand-dark: #5E82FF;
+  --brand-hover-light: #1A43DB;
+  --brand-hover-dark: #7B98FF;
+
+  --color-bg: var(--bg-light);
+  --color-surface: var(--surface-light);
+  --color-elevated: var(--surface-elevated-light);
+  --color-border: var(--border-light);
+  --color-text: var(--text-light);
+  --color-muted: var(--muted-light);
+  --color-brand: var(--brand-light);
+  --color-brand-hover: var(--brand-hover-light);
+  --color-cta-bg: #2454FF;
+  --color-cta-hover: #1A43DB;
+  --color-on-cta: #FFFFFF;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --container-max: 1120px;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--bg-dark);
+    --color-surface: var(--surface-dark);
+    --color-elevated: var(--surface-elevated-dark);
+    --color-border: var(--border-dark);
+    --color-text: var(--text-dark);
+    --color-muted: var(--muted-dark);
+    --color-brand: var(--brand-dark);
+    --color-brand-hover: var(--brand-hover-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-bg: light-dark(var(--bg-light), var(--bg-dark));
+    --color-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --color-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --color-border: light-dark(var(--border-light), var(--border-dark));
+    --color-text: light-dark(var(--text-light), var(--text-dark));
+    --color-muted: light-dark(var(--muted-light), var(--muted-dark));
+    --color-brand: light-dark(var(--brand-light), var(--brand-dark));
+    --color-brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  accent-color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-brand-hover);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-cta-bg);
+  color: var(--color-on-cta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 12px;
+}
+
+.container {
+  width: min(100% - 32px, var(--container-max));
+  margin-inline: auto;
+}
+
+/* Light/dark non-color branching for logos and theme toggle */
+.logo-dark,
+.theme-icon-sun,
+.theme-label-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    & .logo-light,
+    & .theme-icon-moon,
+    & .theme-label-dark {
+      display: none;
+    }
+
+    & .logo-dark,
+    & .theme-icon-sun,
+    & .theme-label-light {
+      display: inline-flex;
+    }
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  & .logo-light,
+  & .theme-icon-moon,
+  & .theme-label-dark {
+    display: none;
+  }
+
+  & .logo-dark,
+  & .theme-icon-sun,
+  & .theme-label-light {
+    display: inline-flex;
+  }
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-block-size: 72px;
+  padding-block: 10px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px;
+  flex-shrink: 0;
+}
+
+.brand-link svg {
+  width: 136px;
+  height: auto;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.primary-nav a {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: 8px;
+  transition: color 0.15s ease;
+}
+
+.primary-nav a:hover {
+  color: var(--color-text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-brand);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background: var(--color-cta-bg);
+  color: var(--color-on-cta);
+}
+
+.btn-primary:hover {
+  background: var(--color-cta-hover);
+  color: var(--color-on-cta);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+/* Hero */
+.hero {
+  padding-block: 64px 72px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-brand);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-block-end: 14px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.125rem, 4vw, 3.25rem);
+  font-weight: 700;
+  margin-block-end: 20px;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+  max-width: 56ch;
+  margin-block-end: 28px;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 24px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+/* Showcase Card (always dark Carbon Ink surface) */
+.showcase-card {
+  color-scheme: dark;
+  background: #111318;
+  color: #FFFFFF;
+  border: 1px solid #2E3444;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgb(17 19 24 / 0.18);
+}
+
+.showcase-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #1A1E27;
+  border-block-end: 1px solid #2E3444;
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2E3444;
+}
+
+.showcase-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #A5AEC0;
+}
+
+.cmd-row {
+  padding: 14px 16px;
+  border-block-end: 1px solid #2E3444;
+  background: #151820;
+}
+
+.cmd-row pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+.cmd-row pre::before {
+  content: "$ ";
+  color: #5E82FF;
+}
+
+/* Copy Button (Modern Web Guidance pattern) */
+.copyable {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.copyable pre {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.copy {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 6px;
+  border: 1px solid #2E3444;
+  border-radius: var(--radius-sm);
+  background: #1A1E27;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.copy-button:hover {
+  border-color: #5E82FF;
+}
+
+.copy-button .icon-check {
+  display: none;
+}
+
+.copy-button[data-copied] .icon-copy {
+  display: none;
+}
+
+.copy-button[data-copied] .icon-check {
+  display: block;
+  color: #5E82FF;
+}
+
+.copy-button[data-failed] {
+  border-color: #EF4444;
+}
+
+.copy .tip {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-end: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #2454FF;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.copy-button[data-copied] + .tip,
+.copy-button[data-failed] + .tip {
+  opacity: 1;
+}
+
+.copy-button[data-failed] + .tip {
+  background: #B91C1C;
+}
+
+@media (hover: hover) {
+  .copyable {
+    display: block;
+    position: relative;
+  }
+
+  .copyable pre {
+    padding-inline-end: 44px;
+  }
+
+  .copyable .copy {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 12px;
+  }
+
+  .copyable .copy-button {
+    opacity: 0.75;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copyable:hover .copy-button,
+  .copyable:focus-within .copy-button,
+  .copyable .copy-button:focus-visible,
+  .copyable .copy-button[data-copied],
+  .copyable .copy-button[data-failed] {
+    opacity: 1;
+  }
+}
+
+/* Tabs (Modern Web Guidance pattern) */
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  padding-inline: 12px;
+  border-block-end: 1px solid #2E3444;
+  background: #1A1E27;
+}
+
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: #A5AEC0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tablist [role="tab"]:hover {
+  color: #FFFFFF;
+}
+
+.tablist [role="tab"][aria-selected="true"] {
+  color: #FFFFFF;
+}
+
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid #5E82FF;
+}
+
+.tabpanel-inner {
+  padding: 16px;
+}
+
+.showcase-card .tabpanel-inner pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #E2E8F0;
+}
+
+/* Surface-themed tabs in Install */
+.tabs-surface {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-elevated);
+  overflow: hidden;
+}
+
+.tabs-surface .tablist {
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.tabs-surface .tablist [role="tab"] {
+  color: var(--color-muted);
+}
+
+.tabs-surface .tablist [role="tab"]:hover,
+.tabs-surface .tablist [role="tab"][aria-selected="true"] {
+  color: var(--color-text);
+}
+
+.tabs-surface .tablist [role="tab"][aria-selected="true"]::after {
+  border-block-end-color: var(--color-brand);
+}
+
+.install-card .copyable {
+  color-scheme: dark;
+  background: #111318;
+  color: #FFFFFF;
+  border: 1px solid #2E3444;
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.install-card pre {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #FFFFFF;
+}
+
+.install-note {
+  margin-block-start: 14px;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.install-note code {
+  color: var(--color-text);
+  background: var(--color-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Sections */
+.section {
+  padding-block: 72px;
+}
+
+.section-alt {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-block-end: 40px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 700;
+  margin-block-end: 12px;
+}
+
+.section-lead {
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+}
+
+.section-lead code,
+.feature-card code,
+.interface-panel code,
+.install-card p code {
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+  color: var(--color-brand);
+}
+
+.feature-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.feature-card p {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+/* CLI & GUI Section */
+.interfaces-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.interface-panel {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-elevated);
+}
+
+.interface-panel h3 {
+  font-size: 1.25rem;
+  margin-block-end: 8px;
+}
+
+.interface-panel > p {
+  color: var(--color-muted);
+  margin-block-end: 20px;
+}
+
+.flag-list {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.flag-list > div {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.flag-list dt {
+  margin-block-end: 4px;
+}
+
+.flag-list dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+/* GUI Mockup */
+.gui-mockup {
+  color-scheme: dark;
+  background: #111318;
+  color: #FFFFFF;
+  border: 1px solid #2E3444;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgb(17 19 24 / 0.18);
+}
+
+.gui-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-block-end: 1px solid #2E3444;
+}
+
+.gui-header svg {
+  display: block;
+  width: 112px;
+  height: auto;
+}
+
+.gui-badge {
+  font-size: 0.75rem;
+  color: #A5AEC0;
+}
+
+.gui-body {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.gui-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 16px;
+  border: 1.5px dashed #2E3444;
+  border-radius: var(--radius-md);
+  background: #1A1E27;
+  color: #A5AEC0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.gui-queue {
+  display: grid;
+  gap: 8px;
+}
+
+.gui-queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #1A1E27;
+  border: 1px solid #2E3444;
+  font-size: 0.875rem;
+}
+
+.gui-file {
+  font-family: var(--font-mono);
+}
+
+.gui-status {
+  color: #A5AEC0;
+  font-size: 0.8125rem;
+}
+
+.gui-status-active {
+  color: #5E82FF;
+  font-weight: 600;
+}
+
+.gui-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.gui-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid #2E3444;
+  background: #1A1E27;
+  color: #A5AEC0;
+}
+
+.pill-active {
+  background: #2454FF;
+  border-color: #2454FF;
+  color: #FFFFFF;
+}
+
+.gui-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #1A1E27;
+  overflow: hidden;
+}
+
+.gui-progress-bar {
+  width: 38%;
+  height: 100%;
+  background: #2454FF;
+  border-radius: 999px;
+}
+
+/* Table in Download tab */
+.table-wrap {
+  overflow-x: auto;
+  margin-block-start: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--color-border);
+}
+
+th {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 40px;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-brand svg {
+  width: 120px;
+  height: auto;
+  margin-block-end: 8px;
+}
+
+.footer-brand p {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-text);
+}
+
+/* Progressive scroll reveal (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .interfaces-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-block: 44px 52px;
+  }
+
+  .section {
+    padding-block: 52px;
+  }
+}
+
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.release-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-brand) 14%, transparent);
+  color: var(--color-brand);
+}
+
+.checksum-link {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.download-table .col-action {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.download-table td {
+  vertical-align: middle;
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,8 +1092,36 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#top" aria-label="Autosub home">
-        <img class="logo-light" src="./assets/autosub-horizontal-color.svg" alt="Autosub" width="136" height="32">
-        <img class="logo-dark" src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub" width="136" height="32">
+        <svg class="logo-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="136" height="40" aria-hidden="true">
+          <g transform="translate(16, 16) scale(0.875)">
+            <path fill="#2454FF" d="M 92 52 A 36 36 0 0 0 56 88 A 36 36 0 0 0 92 124 C 90 158, 66 186, 30 202 C 88 196, 128 154, 128 88 A 36 36 0 0 0 92 52 Z"/>
+            <path fill="#2454FF" d="M 190 52 A 36 36 0 0 0 154 88 A 36 36 0 0 0 190 124 C 188 158, 164 186, 128 202 C 186 196, 226 154, 226 88 A 36 36 0 0 0 190 52 Z"/>
+          </g>
+          <g transform="translate(244, 34) scale(1.14)">
+            <path fill="#111318" fill-rule="evenodd" d="M 44 32 H 62 L 94 124 H 76.5 L 70 104 H 36 L 29.5 124 H 12 Z M 53 52 L 40.5 90 H 65.5 Z"/>
+            <path fill="#111318" d="M 104 54 H 120 V 94 C 120 105, 125 111, 134 111 C 144 111, 150 104, 150 93 V 54 H 166 V 124 H 151 V 115 C 146 122, 139 126, 130 126 C 114 126, 104 115, 104 96 Z"/>
+            <path fill="#111318" d="M 188 38 H 204 V 54 H 222 V 68 H 204 V 102 C 204 109, 207 112, 214 112 H 222 V 125 C 218 126, 213 126, 209 126 C 194 126, 188 118, 188 103 V 68 H 178 V 54 H 188 Z"/>
+            <path fill="#111318" fill-rule="evenodd" d="M 266 52 A 36 37 0 1 1 265.9 52 Z M 266 66 A 20 23 0 1 0 266.1 66 Z"/>
+            <path fill="#111318" d="M 344 52 C 361 52, 371 60, 372 71 L 357 74 C 356 67, 351 64, 343 64 C 336 64, 331 67, 331 72 C 331 77, 336 79, 347 82 C 364 86, 374 92, 374 105 C 374 118, 362 126, 344 126 C 326 126, 315 118, 313 106 L 328 103 C 330 110, 336 114, 345 114 C 353 114, 358 110, 358 105 C 358 100, 354 97, 342 94 C 325 90, 316 84, 316 72 C 316 60, 327 52, 344 52 Z"/>
+            <path fill="#111318" d="M 386 54 H 402 V 94 C 402 105, 407 111, 416 111 C 426 111, 432 104, 432 93 V 54 H 448 V 124 H 433 V 115 C 428 122, 421 126, 412 126 C 396 126, 386 115, 386 96 Z"/>
+            <path fill="#111318" fill-rule="evenodd" d="M 462 32 H 478 V 62 C 483 55, 491 52, 500 52 C 519 52, 533 67, 533 89 C 533 111, 519 126, 500 126 C 490 126, 482 122, 477 115 V 124 H 462 Z M 478 89 A 20 23 0 1 0 518 89 A 20 23 0 1 0 478 89 Z"/>
+          </g>
+        </svg>
+        <svg class="logo-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="136" height="40" aria-hidden="true">
+          <g transform="translate(16, 16) scale(0.875)">
+            <path fill="#5E82FF" d="M 92 52 A 36 36 0 0 0 56 88 A 36 36 0 0 0 92 124 C 90 158, 66 186, 30 202 C 88 196, 128 154, 128 88 A 36 36 0 0 0 92 52 Z"/>
+            <path fill="#5E82FF" d="M 190 52 A 36 36 0 0 0 154 88 A 36 36 0 0 0 190 124 C 188 158, 164 186, 128 202 C 186 196, 226 154, 226 88 A 36 36 0 0 0 190 52 Z"/>
+          </g>
+          <g transform="translate(244, 34) scale(1.14)">
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 44 32 H 62 L 94 124 H 76.5 L 70 104 H 36 L 29.5 124 H 12 Z M 53 52 L 40.5 90 H 65.5 Z"/>
+            <path fill="#FFFFFF" d="M 104 54 H 120 V 94 C 120 105, 125 111, 134 111 C 144 111, 150 104, 150 93 V 54 H 166 V 124 H 151 V 115 C 146 122, 139 126, 130 126 C 114 126, 104 115, 104 96 Z"/>
+            <path fill="#FFFFFF" d="M 188 38 H 204 V 54 H 222 V 68 H 204 V 102 C 204 109, 207 112, 214 112 H 222 V 125 C 218 126, 213 126, 209 126 C 194 126, 188 118, 188 103 V 68 H 178 V 54 H 188 Z"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 266 52 A 36 37 0 1 1 265.9 52 Z M 266 66 A 20 23 0 1 0 266.1 66 Z"/>
+            <path fill="#FFFFFF" d="M 344 52 C 361 52, 371 60, 372 71 L 357 74 C 356 67, 351 64, 343 64 C 336 64, 331 67, 331 72 C 331 77, 336 79, 347 82 C 364 86, 374 92, 374 105 C 374 118, 362 126, 344 126 C 326 126, 315 118, 313 106 L 328 103 C 330 110, 336 114, 345 114 C 353 114, 358 110, 358 105 C 358 100, 354 97, 342 94 C 325 90, 316 84, 316 72 C 316 60, 327 52, 344 52 Z"/>
+            <path fill="#FFFFFF" d="M 386 54 H 402 V 94 C 402 105, 407 111, 416 111 C 426 111, 432 104, 432 93 V 54 H 448 V 124 H 433 V 115 C 428 122, 421 126, 412 126 C 396 126, 386 115, 386 96 Z"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 462 32 H 478 V 62 C 483 55, 491 52, 500 52 C 519 52, 533 67, 533 89 C 533 111, 519 126, 500 126 C 490 126, 482 122, 477 115 V 124 H 462 Z M 478 89 A 20 23 0 1 0 518 89 A 20 23 0 1 0 478 89 Z"/>
+          </g>
+        </svg>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
@@ -85,7 +1169,7 @@
           </p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#install">Install</a>
-            <a class="btn btn-outline" href="https://github.com/PedroLiu1999/autosub" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn btn-outline" href="#features">See features</a>
           </div>
           <ul class="hero-meta" aria-label="Summary">
             <li>MIT license</li>
@@ -284,7 +1368,21 @@ so we can edit the cut right away.</code></pre>
 
           <div class="gui-mockup reveal" aria-label="Autosub desktop app preview">
             <div class="gui-header">
-              <img src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub" width="112" height="26">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="112" height="33" aria-label="Autosub">
+                <g transform="translate(16, 16) scale(0.875)">
+                  <path fill="#5E82FF" d="M 92 52 A 36 36 0 0 0 56 88 A 36 36 0 0 0 92 124 C 90 158, 66 186, 30 202 C 88 196, 128 154, 128 88 A 36 36 0 0 0 92 52 Z"/>
+                  <path fill="#5E82FF" d="M 190 52 A 36 36 0 0 0 154 88 A 36 36 0 0 0 190 124 C 188 158, 164 186, 128 202 C 186 196, 226 154, 226 88 A 36 36 0 0 0 190 52 Z"/>
+                </g>
+                <g transform="translate(244, 34) scale(1.14)">
+                  <path fill="#FFFFFF" fill-rule="evenodd" d="M 44 32 H 62 L 94 124 H 76.5 L 70 104 H 36 L 29.5 124 H 12 Z M 53 52 L 40.5 90 H 65.5 Z"/>
+                  <path fill="#FFFFFF" d="M 104 54 H 120 V 94 C 120 105, 125 111, 134 111 C 144 111, 150 104, 150 93 V 54 H 166 V 124 H 151 V 115 C 146 122, 139 126, 130 126 C 114 126, 104 115, 104 96 Z"/>
+                  <path fill="#FFFFFF" d="M 188 38 H 204 V 54 H 222 V 68 H 204 V 102 C 204 109, 207 112, 214 112 H 222 V 125 C 218 126, 213 126, 209 126 C 194 126, 188 118, 188 103 V 68 H 178 V 54 H 188 Z"/>
+                  <path fill="#FFFFFF" fill-rule="evenodd" d="M 266 52 A 36 37 0 1 1 265.9 52 Z M 266 66 A 20 23 0 1 0 266.1 66 Z"/>
+                  <path fill="#FFFFFF" d="M 344 52 C 361 52, 371 60, 372 71 L 357 74 C 356 67, 351 64, 343 64 C 336 64, 331 67, 331 72 C 331 77, 336 79, 347 82 C 364 86, 374 92, 374 105 C 374 118, 362 126, 344 126 C 326 126, 315 118, 313 106 L 328 103 C 330 110, 336 114, 345 114 C 353 114, 358 110, 358 105 C 358 100, 354 97, 342 94 C 325 90, 316 84, 316 72 C 316 60, 327 52, 344 52 Z"/>
+                  <path fill="#FFFFFF" d="M 386 54 H 402 V 94 C 402 105, 407 111, 416 111 C 426 111, 432 104, 432 93 V 54 H 448 V 124 H 433 V 115 C 428 122, 421 126, 412 126 C 396 126, 386 115, 386 96 Z"/>
+                  <path fill="#FFFFFF" fill-rule="evenodd" d="M 462 32 H 478 V 62 C 483 55, 491 52, 500 52 C 519 52, 533 67, 533 89 C 533 111, 519 126, 500 126 C 490 126, 482 122, 477 115 V 124 H 462 Z M 478 89 A 20 23 0 1 0 518 89 A 20 23 0 1 0 478 89 Z"/>
+                </g>
+              </svg>
               <span class="gui-badge">Offline</span>
             </div>
             <div class="gui-body">
@@ -344,37 +1442,64 @@ so we can edit the cut right away.</code></pre>
           <div class="tabpanels">
             <div role="tabpanel" aria-labelledby="tab-binaries" tabindex="0">
               <div class="tabpanel-inner install-card">
-                <p>Prebuilt archives include both <code>autosub</code> and <code>autosub-gui</code>:</p>
+                <div class="release-meta">
+                  <p>Release <span class="release-badge" id="release-version">v0.1.0</span> includes both <code>autosub</code> and <code>autosub-gui</code>.</p>
+                  <a class="checksum-link" data-asset-target="SHA256SUMS.txt" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+                </div>
                 <div class="table-wrap">
-                  <table>
+                  <table class="download-table">
                     <thead>
                       <tr>
                         <th scope="col">Platform</th>
-                        <th scope="col">Architectures</th>
-                        <th scope="col">Archive</th>
+                        <th scope="col">Size</th>
+                        <th scope="col" class="col-action">Download</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td>macOS</td>
-                        <td>Apple Silicon (Metal) and Intel</td>
-                        <td><code>.tar.gz</code></td>
+                        <td>macOS (Apple Silicon, Metal)</td>
+                        <td data-asset-size="aarch64-apple-darwin">11.8 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="aarch64-apple-darwin" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-aarch64-apple-darwin.tar.gz" download>Download .tar.gz</a>
+                        </td>
                       </tr>
                       <tr>
-                        <td>Linux</td>
-                        <td>x86_64 and ARM64</td>
-                        <td><code>.tar.gz</code></td>
+                        <td>macOS (Intel)</td>
+                        <td data-asset-size="x86_64-apple-darwin">10.4 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="x86_64-apple-darwin" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-x86_64-apple-darwin.tar.gz" download>Download .tar.gz</a>
+                        </td>
                       </tr>
                       <tr>
-                        <td>Windows</td>
-                        <td>x86_64 and ARM64</td>
-                        <td><code>.zip</code></td>
+                        <td>Linux (x86_64)</td>
+                        <td data-asset-size="x86_64-unknown-linux-gnu">15.3 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="x86_64-unknown-linux-gnu" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-x86_64-unknown-linux-gnu.tar.gz" download>Download .tar.gz</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Linux (ARM64)</td>
+                        <td data-asset-size="aarch64-unknown-linux-gnu">14.3 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="aarch64-unknown-linux-gnu" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-aarch64-unknown-linux-gnu.tar.gz" download>Download .tar.gz</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Windows (x86_64)</td>
+                        <td data-asset-size="x86_64-pc-windows-msvc">9.2 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="x86_64-pc-windows-msvc" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-x86_64-pc-windows-msvc.zip" download>Download .zip</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Windows (ARM64)</td>
+                        <td data-asset-size="aarch64-pc-windows-msvc">8.6 MB</td>
+                        <td class="col-action">
+                          <a class="btn btn-primary btn-sm" data-asset-target="aarch64-pc-windows-msvc" href="https://github.com/PedroLiu1999/autosub/releases/download/v0.1.0/autosub-v0.1.0-aarch64-pc-windows-msvc.zip" download>Download .zip</a>
+                        </td>
                       </tr>
                     </tbody>
                   </table>
-                </div>
-                <div class="install-actions">
-                  <a class="btn btn-primary" href="https://github.com/PedroLiu1999/autosub/releases" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
                 </div>
               </div>
             </div>
@@ -438,16 +1563,289 @@ cargo run -p autosub-gui</code></pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img class="logo-light" src="./assets/autosub-horizontal-color.svg" alt="Autosub" width="120" height="28">
-        <img class="logo-dark" src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub" width="120" height="28">
+        <svg class="logo-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="120" height="35" aria-label="Autosub">
+          <g transform="translate(16, 16) scale(0.875)">
+            <path fill="#2454FF" d="M 92 52 A 36 36 0 0 0 56 88 A 36 36 0 0 0 92 124 C 90 158, 66 186, 30 202 C 88 196, 128 154, 128 88 A 36 36 0 0 0 92 52 Z"/>
+            <path fill="#2454FF" d="M 190 52 A 36 36 0 0 0 154 88 A 36 36 0 0 0 190 124 C 188 158, 164 186, 128 202 C 186 196, 226 154, 226 88 A 36 36 0 0 0 190 52 Z"/>
+          </g>
+          <g transform="translate(244, 34) scale(1.14)">
+            <path fill="#111318" fill-rule="evenodd" d="M 44 32 H 62 L 94 124 H 76.5 L 70 104 H 36 L 29.5 124 H 12 Z M 53 52 L 40.5 90 H 65.5 Z"/>
+            <path fill="#111318" d="M 104 54 H 120 V 94 C 120 105, 125 111, 134 111 C 144 111, 150 104, 150 93 V 54 H 166 V 124 H 151 V 115 C 146 122, 139 126, 130 126 C 114 126, 104 115, 104 96 Z"/>
+            <path fill="#111318" d="M 188 38 H 204 V 54 H 222 V 68 H 204 V 102 C 204 109, 207 112, 214 112 H 222 V 125 C 218 126, 213 126, 209 126 C 194 126, 188 118, 188 103 V 68 H 178 V 54 H 188 Z"/>
+            <path fill="#111318" fill-rule="evenodd" d="M 266 52 A 36 37 0 1 1 265.9 52 Z M 266 66 A 20 23 0 1 0 266.1 66 Z"/>
+            <path fill="#111318" d="M 344 52 C 361 52, 371 60, 372 71 L 357 74 C 356 67, 351 64, 343 64 C 336 64, 331 67, 331 72 C 331 77, 336 79, 347 82 C 364 86, 374 92, 374 105 C 374 118, 362 126, 344 126 C 326 126, 315 118, 313 106 L 328 103 C 330 110, 336 114, 345 114 C 353 114, 358 110, 358 105 C 358 100, 354 97, 342 94 C 325 90, 316 84, 316 72 C 316 60, 327 52, 344 52 Z"/>
+            <path fill="#111318" d="M 386 54 H 402 V 94 C 402 105, 407 111, 416 111 C 426 111, 432 104, 432 93 V 54 H 448 V 124 H 433 V 115 C 428 122, 421 126, 412 126 C 396 126, 386 115, 386 96 Z"/>
+            <path fill="#111318" fill-rule="evenodd" d="M 462 32 H 478 V 62 C 483 55, 491 52, 500 52 C 519 52, 533 67, 533 89 C 533 111, 519 126, 500 126 C 490 126, 482 122, 477 115 V 124 H 462 Z M 478 89 A 20 23 0 1 0 518 89 A 20 23 0 1 0 478 89 Z"/>
+          </g>
+        </svg>
+        <svg class="logo-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="120" height="35" aria-label="Autosub">
+          <g transform="translate(16, 16) scale(0.875)">
+            <path fill="#5E82FF" d="M 92 52 A 36 36 0 0 0 56 88 A 36 36 0 0 0 92 124 C 90 158, 66 186, 30 202 C 88 196, 128 154, 128 88 A 36 36 0 0 0 92 52 Z"/>
+            <path fill="#5E82FF" d="M 190 52 A 36 36 0 0 0 154 88 A 36 36 0 0 0 190 124 C 188 158, 164 186, 128 202 C 186 196, 226 154, 226 88 A 36 36 0 0 0 190 52 Z"/>
+          </g>
+          <g transform="translate(244, 34) scale(1.14)">
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 44 32 H 62 L 94 124 H 76.5 L 70 104 H 36 L 29.5 124 H 12 Z M 53 52 L 40.5 90 H 65.5 Z"/>
+            <path fill="#FFFFFF" d="M 104 54 H 120 V 94 C 120 105, 125 111, 134 111 C 144 111, 150 104, 150 93 V 54 H 166 V 124 H 151 V 115 C 146 122, 139 126, 130 126 C 114 126, 104 115, 104 96 Z"/>
+            <path fill="#FFFFFF" d="M 188 38 H 204 V 54 H 222 V 68 H 204 V 102 C 204 109, 207 112, 214 112 H 222 V 125 C 218 126, 213 126, 209 126 C 194 126, 188 118, 188 103 V 68 H 178 V 54 H 188 Z"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 266 52 A 36 37 0 1 1 265.9 52 Z M 266 66 A 20 23 0 1 0 266.1 66 Z"/>
+            <path fill="#FFFFFF" d="M 344 52 C 361 52, 371 60, 372 71 L 357 74 C 356 67, 351 64, 343 64 C 336 64, 331 67, 331 72 C 331 77, 336 79, 347 82 C 364 86, 374 92, 374 105 C 374 118, 362 126, 344 126 C 326 126, 315 118, 313 106 L 328 103 C 330 110, 336 114, 345 114 C 353 114, 358 110, 358 105 C 358 100, 354 97, 342 94 C 325 90, 316 84, 316 72 C 316 60, 327 52, 344 52 Z"/>
+            <path fill="#FFFFFF" d="M 386 54 H 402 V 94 C 402 105, 407 111, 416 111 C 426 111, 432 104, 432 93 V 54 H 448 V 124 H 433 V 115 C 428 122, 421 126, 412 126 C 396 126, 386 115, 386 96 Z"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M 462 32 H 478 V 62 C 483 55, 491 52, 500 52 C 519 52, 533 67, 533 89 C 533 111, 519 126, 500 126 C 490 126, 482 122, 477 115 V 124 H 462 Z M 478 89 A 20 23 0 1 0 518 89 A 20 23 0 1 0 478 89 Z"/>
+          </g>
+        </svg>
         <p>MIT license.</p>
       </div>
 
       <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/PedroLiu1999/autosub" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/PedroLiu1999/autosub/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="#features">Features</a>
+        <a href="#interfaces">Desktop and CLI</a>
+        <a href="#install">Install</a>
       </nav>
     </div>
   </footer>
+
+  <script type="module">
+const STORAGE_KEY = 'color-scheme';
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeToggle = document.getElementById('theme-toggle');
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getSystemScheme() {
+  return darkQuery.matches ? 'dark' : 'light';
+}
+
+function getRenderedScheme() {
+  const content = colorSchemeMeta?.content;
+  if (content === 'light' || content === 'dark') {
+    return content;
+  }
+  return getSystemScheme();
+}
+
+function applyScheme(value) {
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = value ?? 'light dark';
+  }
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+    const system = getSystemScheme();
+
+    if (target === system) {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      applyScheme('light dark');
+    } else {
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch {}
+      applyScheme(target);
+    }
+  });
+}
+
+window.addEventListener('storage', (event) => {
+  if (event.key === STORAGE_KEY) {
+    applyScheme(event.newValue ?? 'light dark');
+  }
+});
+
+// Copy buttons (Invoker Commands with click delegation fallback)
+const copyTimers = new WeakMap();
+let lastAnnouncement = '';
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastAnnouncement) {
+    message += '\u00A0';
+  }
+  lastAnnouncement = message;
+
+  if (tip) {
+    tip.textContent = '';
+  }
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => {
+    if (tip) {
+      tip.textContent = message;
+    }
+  });
+
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      if (tip) {
+        tip.textContent = '';
+      }
+    }, 2000)
+  );
+}
+
+async function copyTarget(button, target) {
+  if (!target) return;
+  const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+  if (!text) return;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    reportCopy(button, true);
+  } catch {
+    reportCopy(button, false);
+  }
+}
+
+if ('CommandEvent' in window) {
+  document.addEventListener(
+    'command',
+    (event) => {
+      if (event.command.startsWith('--copy')) {
+        copyTarget(event.source, event.target);
+      }
+    },
+    true
+  );
+} else {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    const button = event.target.closest('button[command^="--copy"]');
+    if (!button) return;
+    const target = document.getElementById(button.getAttribute('commandfor'));
+    if (target) {
+      copyTarget(button, target);
+    }
+  });
+}
+
+// Accessible Tabs
+const supportsFocusGroup = Object.hasOwn(HTMLElement.prototype, 'focusGroup');
+
+for (const root of document.querySelectorAll('[data-tabs]')) {
+  const tablist = root.querySelector('[role="tablist"]');
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+  function selectTab(selectedTab, { moveFocus = false } = {}) {
+    for (const tab of tabs) {
+      const isSelected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.toggleAttribute('focusgroupstart', isSelected);
+      if (!supportsFocusGroup) {
+        tab.tabIndex = isSelected ? 0 : -1;
+      }
+    }
+
+    for (const panel of panels) {
+      const isActive = panel.getAttribute('aria-labelledby') === selectedTab.id;
+      if (isActive) {
+        panel.hidden = false;
+        panel.tabIndex = 0;
+      } else {
+        panel.hidden = 'until-found';
+        panel.removeAttribute('tabindex');
+      }
+    }
+
+    selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (moveFocus) {
+      selectedTab.focus();
+    }
+  }
+
+  if (!supportsFocusGroup) {
+    const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+    for (const tab of tabs) {
+      tab.tabIndex = tab === initial ? 0 : -1;
+    }
+  }
+
+  tablist?.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) {
+      selectTab(tab);
+    }
+  });
+
+  tablist?.addEventListener('keydown', (event) => {
+    const current = event.target.closest('[role="tab"]');
+    if (!current) return;
+
+    const index = tabs.indexOf(current);
+    let nextIndex = null;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % tabs.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + tabs.length) % tabs.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = tabs.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      selectTab(tabs[nextIndex], { moveFocus: true });
+    }
+  });
+
+  for (const panel of panels) {
+    panel.addEventListener('beforematch', () => {
+      const ownerId = panel.getAttribute('aria-labelledby');
+      const ownerTab = tabs.find((t) => t.id === ownerId);
+      if (ownerTab) {
+        selectTab(ownerTab);
+      }
+    });
+  }
+}
+
+async function hydrateLatestRelease() {
+  const versionEl = document.getElementById('release-version');
+  const assetLinks = Array.from(document.querySelectorAll('[data-asset-target]'));
+  if (!assetLinks.length) return;
+
+  try {
+    const res = await fetch('https://api.github.com/repos/PedroLiu1999/autosub/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data?.tag_name || !Array.isArray(data.assets)) return;
+
+    if (versionEl) {
+      versionEl.textContent = data.tag_name;
+    }
+
+    for (const link of assetLinks) {
+      const target = link.getAttribute('data-asset-target');
+      const asset = data.assets.find((a) =>
+        target === 'SHA256SUMS.txt' ? a.name === 'SHA256SUMS.txt' : a.name.includes(target) && !a.name.endsWith('.sha256')
+      );
+      if (!asset) continue;
+
+      link.href = asset.browser_download_url;
+      const sizeCell = document.querySelector(`[data-asset-size="${target}"]`);
+      if (sizeCell && typeof asset.size === 'number') {
+        sizeCell.textContent = `${(asset.size / 1048576).toFixed(1)} MB`;
+      }
+    }
+  } catch {
+    // Keep baked-in v0.1.0 links when offline or rate-limited.
+  }
+}
+
+hydrateLatestRelease();
+  </script>
 </body>
 </html>
