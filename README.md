@@ -9,9 +9,9 @@
 **Local-first Rust subtitle and transcript generator powered by Cohere Transcribe 2.0 (GGUF).**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/PedroLiu1999/autosub/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/PedroLiu1999/autosub/actions/workflows/ci.yml)
-[![Rust 2021](https://img.shields.io/badge/rust-2021-2454FF?style=flat-square&logo=rust&logoColor=white)](Cargo.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-111318?style=flat-square)](Cargo.toml)
-[![Version: 0.1.0](https://img.shields.io/badge/version-0.1.0-2454FF?style=flat-square)](Cargo.toml)
+[![Rust 2021](https://img.shields.io/badge/rust-2021-2454FF?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111318?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/PedroLiu1999/autosub?style=flat-square&color=2454FF&label=version)](https://github.com/PedroLiu1999/autosub/releases)
 [![Engine: Cohere Transcribe 2.0 GGUF](https://img.shields.io/badge/engine-Cohere%20Transcribe%202.0%20GGUF-111318?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf)
 
 </div>
@@ -126,4 +126,4 @@ Autosub uses the **Fast Quotes** mark — twin sweeping quotation marks angled f
 
 ## License
 
-MIT — see [`Cargo.toml`](Cargo.toml).
+MIT — see [`LICENSE`](LICENSE).
