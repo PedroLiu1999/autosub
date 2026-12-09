@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">Autosub symbol (white reversed)</title>
-  <!-- Irradiation-compensated reversed master: slimmed 34.5u head radius and trimmed outer curve -->
-  <path fill="#FFFFFF" d="M 92 53.5 A 34.5 34.5 0 0 0 57.5 88 A 34.5 34.5 0 0 0 92 122.5 C 90 156.5, 67 184.5, 32 200.5 C 87.5 194.5, 126.5 153, 126.5 88 A 34.5 34.5 0 0 0 92 53.5 Z"/>
-  <path fill="#FFFFFF" d="M 190 53.5 A 34.5 34.5 0 0 0 155.5 88 A 34.5 34.5 0 0 0 190 122.5 C 188 156.5, 165 184.5, 130 200.5 C 185.5 194.5, 224.5 153, 224.5 88 A 34.5 34.5 0 0 0 190 53.5 Z"/>
-</svg>
