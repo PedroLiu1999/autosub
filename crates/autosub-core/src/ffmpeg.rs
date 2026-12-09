@@ -87,17 +87,22 @@ impl MediaDecoder for FfmpegMediaDecoder {
         let ffmpeg = self.resolve_executable()?;
         let args = build_ffmpeg_args(source.path(), stream_index);
 
-        let output = Command::new(&ffmpeg)
-            .args(&args)
+        let mut cmd = Command::new(&ffmpeg);
+        cmd.args(&args)
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .output()
-            .map_err(|err| {
-                CoreError::MediaDecode(format!(
-                    "failed to launch ffmpeg at '{}': {err}",
-                    ffmpeg.display()
-                ))
-            })?;
+            .stderr(Stdio::piped());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+            cmd.creation_flags(CREATE_NO_WINDOW);
+        }
+        let output = cmd.output().map_err(|err| {
+            CoreError::MediaDecode(format!(
+                "failed to launch ffmpeg at '{}': {err}",
+                ffmpeg.display()
+            ))
+        })?;
 
         if !output.status.success() {
             let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();

@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use autosub_gui::{load_app_icon, AutosubApp};
 use eframe::egui;
 
