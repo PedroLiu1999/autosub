@@ -9,13 +9,13 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
   </script>
-  <title>Autosub — Local-First Rust Subtitle &amp; Transcript Generator</title>
-  <meta name="description" content="Turn local video and audio into broadcast-ready SRT, WebVTT, and readable transcripts using Cohere Transcribe 2.0 (GGUF). Headless Rust CLI and native desktop GUI.">
+  <title>Autosub: Offline subtitles and transcripts</title>
+  <meta name="description" content="Create SRT, WebVTT, and plain-text transcripts from local video and audio files on your own computer.">
   <meta name="theme-color" content="#2454FF">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Autosub — Local-First Subtitle &amp; Transcript Generator">
-  <meta property="og:description" content="Fast, private subtitles and transcripts powered by Cohere Transcribe 2.0 GGUF. Written in Rust with CLI and desktop GUI.">
+  <meta property="og:title" content="Autosub: Offline subtitles and transcripts">
+  <meta property="og:description" content="Create SRT, WebVTT, and plain-text transcripts from local video and audio files on your own computer.">
   <meta property="og:url" content="https://pedroliu1999.github.io/autosub/">
 
   <link rel="icon" href="./favicon.ico" sizes="48x48">
@@ -42,9 +42,8 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#interfaces">CLI &amp; GUI</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#get-started">Get Started</a>
+        <a href="#interfaces">Desktop and CLI</a>
+        <a href="#install">Install</a>
       </nav>
 
       <div class="header-actions">
@@ -79,29 +78,28 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Local-first · Rust · Cohere Transcribe 2.0 (GGUF)</p>
-          <h1>Fast, private subtitles. 100% on your machine.</h1>
+          <p class="eyebrow">Offline subtitles and transcripts</p>
+          <h1>Create subtitles and transcripts on your own computer.</h1>
           <p class="hero-lead">
-            Autosub turns local video and audio files into broadcast-ready <strong>SRT</strong>, <strong>WebVTT</strong>, and readable <strong>Transcripts</strong> in a single pass—running quantized Cohere Transcribe 2.0 weights locally via a headless CLI or native desktop GUI.
+            Autosub turns local video and audio files into SRT, WebVTT, and plain-text transcripts. Every file stays on your machine with no cloud uploads or API keys.
           </p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#get-started">Get Started</a>
+            <a class="btn btn-primary" href="#install">Install</a>
             <a class="btn btn-outline" href="https://github.com/PedroLiu1999/autosub" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
-          <ul class="hero-meta" aria-label="Key capabilities">
-            <li>MIT Licensed</li>
-            <li>Zero cloud uploads</li>
-            <li>CPU &amp; Apple Metal</li>
-            <li>6 release targets</li>
+          <ul class="hero-meta" aria-label="Summary">
+            <li>MIT license</li>
+            <li>No cloud uploads</li>
+            <li>macOS, Linux, and Windows</li>
           </ul>
         </div>
 
-        <div class="showcase-card" aria-label="Interactive CLI output preview">
+        <div class="showcase-card" aria-label="Example command and output">
           <div class="showcase-bar">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="showcase-label">autosub-cli · v0.1.0</span>
+            <span class="showcase-label">autosub</span>
           </div>
 
           <div class="cmd-row copyable">
@@ -132,13 +130,13 @@
                 <div class="tabpanel-inner">
                   <pre><code>1
 00:00:01,120 --&gt; 00:00:04,640
-Local-first inference keeps every frame
-and spoken word on your own hardware.
+Welcome back. Today we are testing
+the new studio microphone setup.
 
 2
 00:00:04,980 --&gt; 00:00:08,420
-Silence-boundary chunking aligns cues
-cleanly across multi-hour recordings.</code></pre>
+Everything records straight to disk,
+so we can edit the cut right away.</code></pre>
                 </div>
               </div>
 
@@ -147,20 +145,20 @@ cleanly across multi-hour recordings.</code></pre>
                   <pre><code>WEBVTT
 
 00:00:01.120 --&gt; 00:00:04.640
-Local-first inference keeps every frame
-and spoken word on your own hardware.
+Welcome back. Today we are testing
+the new studio microphone setup.
 
 00:00:04.980 --&gt; 00:00:08.420
-Silence-boundary chunking aligns cues
-cleanly across multi-hour recordings.</code></pre>
+Everything records straight to disk,
+so we can edit the cut right away.</code></pre>
                 </div>
               </div>
 
               <div role="tabpanel" aria-labelledby="tab-txt" hidden="until-found">
                 <div class="tabpanel-inner">
-                  <pre><code>[00:00:01] Local-first inference keeps every frame and spoken word on your own hardware.
+                  <pre><code>[00:00:01] Welcome back. Today we are testing the new studio microphone setup.
 
-[00:00:04] Silence-boundary chunking aligns cues cleanly across multi-hour recordings.</code></pre>
+[00:00:04] Everything records straight to disk, so we can edit the cut right away.</code></pre>
                 </div>
               </div>
             </div>
@@ -173,9 +171,8 @@ cleanly across multi-hour recordings.</code></pre>
     <section class="section" id="features">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Capabilities</p>
-          <h2>Engineered for accuracy, speed, and zero surprises</h2>
-          <p class="section-lead">Built around a deterministic Rust core (`autosub-core`) with clean I/O boundaries for media decoding and local speech recognition.</p>
+          <p class="eyebrow">Features</p>
+          <h2>What it does</h2>
         </div>
 
         <div class="bento-grid">
@@ -187,8 +184,8 @@ cleanly across multi-hour recordings.</code></pre>
                 <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
               </svg>
             </div>
-            <h3>Local &amp; Private GGUF Inference</h3>
-            <p>Runs quantized Cohere Transcribe 2.0 weights directly on your machine via <code>transcribe_cpp</code>. Defaults to <code>cohere-transcribe-2.0-nano</code> with <code>cohere-transcribe-2.0</code> selectable, plus Apple Metal GPU acceleration.</p>
+            <h3>Runs offline</h3>
+            <p>Transcribes video and audio on your computer using Cohere Transcribe 2.0. Supports CPU and Apple Metal GPU acceleration with no internet required after model download.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -197,8 +194,8 @@ cleanly across multi-hour recordings.</code></pre>
                 <path d="M2 12h3M7 8v8M11 5v14M15 9v6M19 12h3"/>
               </svg>
             </div>
-            <h3>Silence-Boundary Chunking</h3>
-            <p>Extracts 16 kHz mono PCM audio with <code>ffmpeg</code> and splits long recordings into &le; 30 s speech chunks at natural pauses, realigning word spans onto the global timeline.</p>
+            <h3>Handles long recordings</h3>
+            <p>Splits multi-hour audio at natural pauses so subtitle timestamps stay aligned from start to finish.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -208,8 +205,8 @@ cleanly across multi-hour recordings.</code></pre>
                 <path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>
               </svg>
             </div>
-            <h3>Broadcast-Ready Cues</h3>
-            <p>Segments subtitles with Unicode display-width wrapping (including CJK) via <code>--max-line-chars 42</code> and <code>--max-cue-duration 7.0</code>, with Clean or <code>--verbatim</code> output styles.</p>
+            <h3>Readable line wrapping</h3>
+            <p>Wraps subtitle lines by display width, including CJK scripts, and caps cue duration so captions stay easy to read. Choose clean or verbatim text.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -219,8 +216,8 @@ cleanly across multi-hour recordings.</code></pre>
                 <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>
               </svg>
             </div>
-            <h3>Multi-Format in One Pass</h3>
-            <p>Generate timed <strong>SRT</strong>, <strong>WebVTT</strong>, and plain-prose <strong>Transcript Mode</strong> (<code>.txt</code> with optional <code>[HH:MM:SS]</code> paragraph timestamps) without re-running inference.</p>
+            <h3>Three output formats</h3>
+            <p>Exports SRT, WebVTT, and plain-text transcripts with optional paragraph timestamps in a single run.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -230,8 +227,8 @@ cleanly across multi-hour recordings.</code></pre>
                 <line x1="12" x2="20" y1="19" y2="19"/>
               </svg>
             </div>
-            <h3>Headless CLI &amp; Desktop GUI</h3>
-            <p>Automate batch jobs with the <code>autosub</code> CLI or drop files into <code>autosub-gui</code>, a pure-Rust <code>egui</code> desktop application with live chunk progress and cancellation.</p>
+            <h3>Desktop app and CLI</h3>
+            <p>Drop files into the desktop app or automate batch jobs from your terminal.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -241,26 +238,26 @@ cleanly across multi-hour recordings.</code></pre>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
             </div>
-            <h3>Atomic I/O &amp; Auto-Provisioning</h3>
-            <p>Writes outputs via temp-file + rename with no-clobber protection by default, caches Hugging Face GGUF models locally, and can install <code>ffmpeg</code> on demand with <code>--install-ffmpeg</code>.</p>
+            <h3>Safe defaults</h3>
+            <p>Never overwrites existing files unless you pass <code>-y</code>, caches downloaded models automatically, and can install <code>ffmpeg</code> for you with <code>--install-ffmpeg</code>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CLI & Desktop GUI Section -->
+    <!-- Desktop and CLI Section -->
     <section class="section section-alt" id="interfaces">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Two Interfaces, One Core</p>
-          <h2>Scriptable in CI. Effortless on the desktop.</h2>
-          <p class="section-lead">Both <code>autosub-cli</code> and <code>autosub-gui</code> call the exact same <code>autosub-core</code> pipeline.</p>
+          <p class="eyebrow">Interfaces</p>
+          <h2>Use the desktop app or the command line</h2>
+          <p class="section-lead">Pick the workflow that fits your project. Both produce the same outputs.</p>
         </div>
 
         <div class="interfaces-grid">
           <div class="interface-panel reveal">
-            <h3>Headless CLI (<code>autosub</code>)</h3>
-            <p>Built with <code>clap</code> for batch media processing, multi-track selection, and predictable exit codes.</p>
+            <h3>Command line</h3>
+            <p>Run batch jobs, pick an audio track, or tune line length from a shell.</p>
             <dl class="flag-list">
               <div>
                 <dt><code>--model &lt;PRESET&gt;</code></dt>
@@ -268,27 +265,27 @@ cleanly across multi-hour recordings.</code></pre>
               </div>
               <div>
                 <dt><code>--format srt,vtt,txt</code></dt>
-                <dd>Emit one or multiple formats in a single pass; add <code>--timestamps</code> for <code>[HH:MM:SS]</code> paragraphs.</dd>
+                <dd>Write one or more formats in a single pass. Add <code>--timestamps</code> for <code>[HH:MM:SS]</code> paragraphs.</dd>
               </div>
               <div>
                 <dt><code>--audio-track &lt;INDEX&gt;</code></dt>
-                <dd>Select a specific zero-based audio stream from multi-track containers.</dd>
+                <dd>Select a zero-based audio stream from multi-track containers.</dd>
               </div>
               <div>
-                <dt><code>--language &lt;LANG&gt;</code> &amp; <code>--verbatim</code></dt>
-                <dd>Override automatic language detection or preserve filler words and repetitions.</dd>
+                <dt><code>--language &lt;LANG&gt;</code> and <code>--verbatim</code></dt>
+                <dd>Override automatic language detection or keep filler words and repetitions.</dd>
               </div>
               <div>
-                <dt><code>--install-ffmpeg</code> &amp; <code>-y</code></dt>
+                <dt><code>--install-ffmpeg</code> and <code>-y</code></dt>
                 <dd>Download a local <code>ffmpeg</code> binary if missing, or allow overwriting existing outputs.</dd>
               </div>
             </dl>
           </div>
 
-          <div class="gui-mockup reveal" aria-label="Autosub Desktop GUI preview">
+          <div class="gui-mockup reveal" aria-label="Autosub desktop app preview">
             <div class="gui-header">
-              <img src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub GUI" width="112" height="26">
-              <span class="gui-badge">Local Cohere Transcribe 2.0</span>
+              <img src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub" width="112" height="26">
+              <span class="gui-badge">Offline</span>
             </div>
             <div class="gui-body">
               <div class="gui-dropzone">
@@ -328,63 +325,61 @@ cleanly across multi-hour recordings.</code></pre>
       </div>
     </section>
 
-    <!-- Architecture Section -->
-    <section class="section" id="architecture">
+    <!-- Install Section -->
+    <section class="section" id="install">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Architecture</p>
-          <h2>Clean trait boundaries, deterministic core</h2>
-          <p class="section-lead">Only <code>MediaDecoder</code> and <code>Transcriber</code> cross external I/O boundaries, keeping chunking, cue segmentation, and formatting fast and testable.</p>
-        </div>
-
-        <ol class="pipeline-steps">
-          <li class="reveal">
-            <span class="step-num">01</span>
-            <h3>Media Source</h3>
-            <p>Validate local video/audio files and select the target <code>AudioStream</code> track.</p>
-          </li>
-          <li class="reveal">
-            <span class="step-num">02</span>
-            <h3>16 kHz Mono PCM</h3>
-            <p><code>ffmpeg</code> extracts normalized PCM audio via subprocess with cancellation support.</p>
-          </li>
-          <li class="reveal">
-            <span class="step-num">03</span>
-            <h3>Chunk &amp; Transcribe</h3>
-            <p>Split at silence boundaries (&le; 30 s) and run local GGUF inference via <code>transcribe_cpp</code>.</p>
-          </li>
-          <li class="reveal">
-            <span class="step-num">04</span>
-            <h3>Atomic Output</h3>
-            <p>Segment cues to display-width limits and write SRT, WebVTT, or TXT atomically.</p>
-          </li>
-        </ol>
-
-        <figure class="diagram-frame reveal">
-          <img src="./assets/system-design.svg" alt="Autosub v1 system architecture diagram showing MediaDecoder, SilenceBoundaryChunker, LocalTranscriber, and SubtitleTrack output pipeline" loading="lazy">
-          <figcaption>Autosub v1 system design — <a href="https://github.com/PedroLiu1999/autosub/blob/main/docs/adr/0001-local-gguf-via-transcribe-cpp.md" target="_blank" rel="noopener noreferrer">ADR-0001</a> · <a href="https://github.com/PedroLiu1999/autosub/blob/main/docs/adr/0002-ffmpeg-subprocess-for-media-decoding.md" target="_blank" rel="noopener noreferrer">ADR-0002</a> · <a href="https://github.com/PedroLiu1999/autosub/blob/main/docs/adr/0003-workspace-split-and-egui-gui.md" target="_blank" rel="noopener noreferrer">ADR-0003</a></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Get Started Section -->
-    <section class="section section-alt" id="get-started">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Get Started</p>
-          <h2>Build from source or grab a release</h2>
-          <p class="section-lead">Requires Rust (Edition 2021) when building from source. Prebuilt archives bundle both <code>autosub</code> and <code>autosub-gui</code>.</p>
+          <p class="eyebrow">Install</p>
+          <h2>Download Autosub</h2>
+          <p class="section-lead">Grab a prebuilt archive with both the desktop app and CLI, or compile from source with Cargo.</p>
         </div>
 
         <div class="tabs tabs-surface" data-tabs>
           <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Installation methods">
-            <button type="button" role="tab" id="tab-source" aria-selected="true" focusgroupstart>Build from Source</button>
-            <button type="button" role="tab" id="tab-binaries" aria-selected="false">Prebuilt Binaries</button>
-            <button type="button" role="tab" id="tab-flags" aria-selected="false">Common CLI Flags</button>
+            <button type="button" role="tab" id="tab-binaries" aria-selected="true" focusgroupstart>Download</button>
+            <button type="button" role="tab" id="tab-source" aria-selected="false">Build from source</button>
+            <button type="button" role="tab" id="tab-flags" aria-selected="false">CLI example</button>
           </div>
 
           <div class="tabpanels">
-            <div role="tabpanel" aria-labelledby="tab-source" tabindex="0">
+            <div role="tabpanel" aria-labelledby="tab-binaries" tabindex="0">
+              <div class="tabpanel-inner install-card">
+                <p>Prebuilt archives include both <code>autosub</code> and <code>autosub-gui</code>:</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Platform</th>
+                        <th scope="col">Architectures</th>
+                        <th scope="col">Archive</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>macOS</td>
+                        <td>Apple Silicon (Metal) and Intel</td>
+                        <td><code>.tar.gz</code></td>
+                      </tr>
+                      <tr>
+                        <td>Linux</td>
+                        <td>x86_64 and ARM64</td>
+                        <td><code>.tar.gz</code></td>
+                      </tr>
+                      <tr>
+                        <td>Windows</td>
+                        <td>x86_64 and ARM64</td>
+                        <td><code>.zip</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="install-actions">
+                  <a class="btn btn-primary" href="https://github.com/PedroLiu1999/autosub/releases" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-source" hidden="until-found">
               <div class="tabpanel-inner install-card">
                 <div class="copyable">
                   <pre tabindex="0"><code id="cmd-source">git clone https://github.com/PedroLiu1999/autosub.git
@@ -406,58 +401,6 @@ cargo run -p autosub-gui</code></pre>
                   </span>
                 </div>
                 <p class="install-note">On Apple Silicon macOS, add <code>--features metal</code> to enable Metal GPU acceleration.</p>
-              </div>
-            </div>
-
-            <div role="tabpanel" aria-labelledby="tab-binaries" hidden="until-found">
-              <div class="tabpanel-inner install-card">
-                <p>Cross-platform release builds are packaged for 6 targets with SHA-256 checksums:</p>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Platform</th>
-                        <th scope="col">Target Triple</th>
-                        <th scope="col">Archive</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Linux x86_64</td>
-                        <td><code>x86_64-unknown-linux-gnu</code></td>
-                        <td><code>.tar.gz</code></td>
-                      </tr>
-                      <tr>
-                        <td>Linux ARM64</td>
-                        <td><code>aarch64-unknown-linux-gnu</code></td>
-                        <td><code>.tar.gz</code></td>
-                      </tr>
-                      <tr>
-                        <td>macOS Apple Silicon (Metal)</td>
-                        <td><code>aarch64-apple-darwin</code></td>
-                        <td><code>.tar.gz</code></td>
-                      </tr>
-                      <tr>
-                        <td>macOS Intel</td>
-                        <td><code>x86_64-apple-darwin</code></td>
-                        <td><code>.tar.gz</code></td>
-                      </tr>
-                      <tr>
-                        <td>Windows x86_64</td>
-                        <td><code>x86_64-pc-windows-msvc</code></td>
-                        <td><code>.zip</code></td>
-                      </tr>
-                      <tr>
-                        <td>Windows ARM64</td>
-                        <td><code>aarch64-pc-windows-msvc</code></td>
-                        <td><code>.zip</code></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="install-actions">
-                  <a class="btn btn-primary" href="https://github.com/PedroLiu1999/autosub/releases" target="_blank" rel="noopener noreferrer">Browse GitHub Releases</a>
-                </div>
               </div>
             </div>
 
@@ -497,14 +440,12 @@ cargo run -p autosub-gui</code></pre>
       <div class="footer-brand">
         <img class="logo-light" src="./assets/autosub-horizontal-color.svg" alt="Autosub" width="120" height="28">
         <img class="logo-dark" src="./assets/autosub-horizontal-on-dark.svg" alt="Autosub" width="120" height="28">
-        <p>MIT License · Local-first Rust subtitle &amp; transcript generator.</p>
+        <p>MIT license.</p>
       </div>
 
       <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/PedroLiu1999/autosub" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/PedroLiu1999/autosub" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/PedroLiu1999/autosub/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/PedroLiu1999/autosub/blob/main/GLOSSARY.md" target="_blank" rel="noopener noreferrer">Glossary</a>
-        <a href="https://github.com/PedroLiu1999/autosub/blob/main/design/logo/kit/BRAND-GUIDELINES.md" target="_blank" rel="noopener noreferrer">Brand Guidelines</a>
       </nav>
     </div>
   </footer>

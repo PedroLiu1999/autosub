@@ -696,7 +696,7 @@ code, pre {
 .section-lead code,
 .feature-card code,
 .interface-panel code,
-.pipeline-steps code {
+.install-card p code {
   font-size: 0.875em;
   background: var(--color-surface);
   padding: 2px 6px;
@@ -909,68 +909,7 @@ code, pre {
   border-radius: 999px;
 }
 
-/* Architecture Pipeline */
-.pipeline-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  padding: 0;
-  margin: 0 0 28px;
-  list-style: none;
-}
-
-.pipeline-steps li {
-  padding: 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-elevated);
-}
-
-.step-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-brand);
-  margin-block-end: 8px;
-}
-
-.pipeline-steps h3 {
-  font-size: 1rem;
-  margin-block-end: 6px;
-}
-
-.pipeline-steps p {
-  font-size: 0.875rem;
-  color: var(--color-muted);
-}
-
-.diagram-frame {
-  margin: 0;
-  padding: 20px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: #FFFFFF;
-}
-
-.diagram-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.diagram-frame figcaption {
-  margin-block-start: 14px;
-  font-size: 0.875rem;
-  color: #4A5568;
-  text-align: center;
-}
-
-.diagram-frame figcaption a {
-  color: #2454FF;
-}
-
-/* Table in Prebuilt Binaries tab */
+/* Table in Download tab */
 .table-wrap {
   overflow-x: auto;
   margin-block: 16px 20px;
@@ -1072,10 +1011,6 @@ th {
   .bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .pipeline-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 768px) {
@@ -1087,8 +1022,7 @@ th {
     grid-template-columns: 1fr;
   }
 
-  .bento-grid,
-  .pipeline-steps {
+  .bento-grid {
     grid-template-columns: 1fr;
   }
 
