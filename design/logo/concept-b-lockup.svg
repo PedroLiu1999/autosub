@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Stream Cut lockup (exploration type)</title>
+  <g id="symbol" transform="translate(16, 16) scale(0.875)">
+    <path fill="#111111" d="M 24 48 L 120 128 L 24 208 Z"/>
+    <path fill="#111111" d="M 60 56 H 232 L 219.1 104 H 117.6 Z"/>
+    <path fill="#111111" d="M 117.6 152 H 196 L 183.1 200 H 60 Z"/>
+  </g>
+  <g id="wordmark">
+    <text x="276" y="172" fill="#111111" font-family="'Inter', 'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-3.5">Autosub</text>
+  </g>
+</svg>

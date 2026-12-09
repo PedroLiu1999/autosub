@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Cue A concept</title>
+  <!-- Forward-leaning A: left outer 60 deg (slope 0.577), right outer 75 deg (slope 0.268), baseline y=224, apex y=32 -->
+  <path fill="#111111" fill-rule="evenodd" d="M 134 32 H 174 L 225.4 224 H 189.4 L 175.5 172 H 79.2 L 58 224 H 22 Z M 151.6 74 L 112.4 142 H 167.4 Z"/>
+  <!-- Upper cue bar extending forward right of the A at 75 deg -->
+  <path fill="#111111" d="M 186 142 H 234 L 226 172 H 194 Z"/>
+  <!-- Lower subtitle cue bar nested cleanly under the crossbar -->
+  <path fill="#111111" d="M 98 192 H 158 L 150 220 H 90 Z"/>
+</svg>

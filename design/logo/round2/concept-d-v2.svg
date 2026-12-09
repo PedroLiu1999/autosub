@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Fast Quotes concept</title>
+  <!-- Forward-swept twin quotes: heads shifted right relative to tails for a fast aerodynamic lean; gap = 26 units -->
+  <path fill="#111111" d="M 88 52 A 36 36 0 0 0 52 88 A 36 36 0 0 0 88 124 C 86 158, 62 186, 26 202 C 84 196, 124 154, 124 88 A 36 36 0 0 0 88 52 Z"/>
+  <path fill="#111111" d="M 186 52 A 36 36 0 0 0 150 88 A 36 36 0 0 0 186 124 C 184 158, 160 186, 124 202 C 182 196, 222 154, 222 88 A 36 36 0 0 0 186 52 Z"/>
+</svg>

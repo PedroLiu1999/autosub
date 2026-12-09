@@ -1,0 +1,44 @@
+{
+  "brand": "Autosub",
+  "tagline": "Spoken audio to timed subtitles, fast.",
+  "brief": "Autosub turns spoken audio from video and audio files into timed subtitles and readable text transcripts for creators, developers, and everyday users.",
+  "adjectives": [
+    "fast",
+    "clear",
+    "effortless",
+    "precise"
+  ],
+  "criteria": "Distinct from purple/cyan AI & microphone clichés, unmistakable at 16 px, works in one colour and reversed.",
+  "industry": "software",
+  "nav": [
+    "Features",
+    "CLI & Docs",
+    "Download"
+  ],
+  "brand_color": "#2454FF",
+  "greyscale": false,
+  "designer": "Antigravity Identity Studio",
+  "round": 3,
+  "concepts": [
+    {
+      "name": "Fast Quotes",
+      "symbol": "../masters/autosub-symbol-color.svg",
+      "lockup": "../masters/autosub-horizontal-color.svg",
+      "lockup_on_dark": "../masters/autosub-horizontal-on-dark.svg",
+      "symbol_on_tile": "../masters/autosub-symbol-white.svg",
+      "tile_color": "#2454FF",
+      "idea": "Twin sweeping quotation marks angled forward in sync like speed wings.",
+      "rationale": [
+        "Connects directly to spoken words and subtitles without microphone or speech-bubble clichés",
+        "Electric Cobalt (#2454FF) stands apart from competitor red, orange, green, and purple palettes",
+        "Includes a small-size cut (16-24 px) and irradiation-compensated reversed master"
+      ]
+    }
+  ],
+  "recommendation": "Fast Quotes — approved final identity with Electric Cobalt (#2454FF) and Carbon Ink (#111318).",
+  "next_steps": [
+    "Drop exports/symbol/web-icons into your web app or docs",
+    "Use masters/autosub-horizontal-color.svg for light headers and -on-dark.svg for dark UI",
+    "Run a formal trademark search before commercial launch"
+  ]
+}

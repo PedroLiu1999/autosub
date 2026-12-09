@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Lower Third concept</title>
+  <!-- Sheared 16:10 widescreen frame (1:6 forward shear) with balanced 20-unit gap and 20-unit bottom margin -->
+  <path fill="#111111" fill-rule="evenodd" d="M 59.8 56 H 220 Q 236 56 233.4 71.8 L 214.6 184.2 Q 212 200 196 200 H 36 Q 20 200 22.6 184.2 L 41.4 71.8 Q 44 56 59.8 56 Z M 58.7 108 H 198.7 L 194.3 134 H 54.3 Z M 51 154 H 147 L 142.7 180 H 46.7 Z"/>
+</svg>

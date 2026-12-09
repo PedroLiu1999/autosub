@@ -1,0 +1,22 @@
+[package]
+name = "autosub-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["cpu"]
+cpu = []
+cuda = ["transcribe-cpp/cuda"]
+metal = ["transcribe-cpp/metal"]
+vulkan = ["transcribe-cpp/vulkan"]
+
+[dependencies]
+directories = "6"
+lzma-rs = "0.3"
+tar = "0.4"
+thiserror = "2"
+transcribe-cpp = { version = "0.6.0", default-features = false }
+unicode-width = "0.2"
+ureq = "3"
+zip = { version = "2", default-features = false, features = ["deflate"] }

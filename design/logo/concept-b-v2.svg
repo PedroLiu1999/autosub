@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Stream Cut concept</title>
+  <!-- Play wedge: exact 6:5 diagonals (50.2 deg, clean) -->
+  <path fill="#111111" d="M 24 48 L 120 128 L 24 208 Z"/>
+  <!-- Upper cue bar: height 48, right edge snapped to exact 105 deg (75 deg forward slant: dx = -12.9) -->
+  <path fill="#111111" d="M 60 56 H 232 L 219.1 104 H 117.6 Z"/>
+  <!-- Lower cue bar: height 48, shorter 2nd line, right edge snapped to exact 105 deg -->
+  <path fill="#111111" d="M 117.6 152 H 196 L 183.1 200 H 60 Z"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub symbol (small size)</title>
+  <!-- Small-size cut (16-24 px): wider 36u gap between heads, larger footprint, blunted tail tips so nothing aliases away -->
+  <path fill="#2454FF" d="M 80 44 A 38 38 0 0 0 42 82 A 38 38 0 0 0 80 120 C 78 156, 54 186, 20 202 L 32 212 C 86 198, 118 152, 118 82 A 38 38 0 0 0 80 44 Z"/>
+  <path fill="#2454FF" d="M 192 44 A 38 38 0 0 0 154 82 A 38 38 0 0 0 192 120 C 190 156, 166 186, 132 202 L 144 212 C 198 198, 230 152, 230 82 A 38 38 0 0 0 192 44 Z"/>
+</svg>

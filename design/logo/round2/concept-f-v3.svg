@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Sub Shift concept</title>
+  <!-- Sphere R=96, optically centered (L22 R22.1): upper dome (118,128), middle (+22), lower (+44) -->
+  <path fill="#111111" d="M 22 128 A 96 96 0 0 1 214 128 Z"/>
+  <path fill="#111111" d="M 46.1 148 H 233.9 A 96 96 0 0 1 220.7 180 H 59.3 A 96 96 0 0 1 46.1 148 Z"/>
+  <path fill="#111111" d="M 98.5 200 H 225.5 A 96 96 0 0 1 98.5 200 Z"/>
+</svg>

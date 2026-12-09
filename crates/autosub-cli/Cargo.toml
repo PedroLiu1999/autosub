@@ -1,0 +1,21 @@
+[package]
+name = "autosub-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "autosub"
+path = "src/main.rs"
+
+[features]
+default = ["cpu"]
+cpu = ["autosub-core/cpu"]
+cuda = ["autosub-core/cuda"]
+metal = ["autosub-core/metal"]
+vulkan = ["autosub-core/vulkan"]
+
+[dependencies]
+autosub-core = { path = "../autosub-core" }
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"

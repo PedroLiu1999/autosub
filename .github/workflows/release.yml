@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-26.04
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+            features: ""
+          - os: ubuntu-26.04-arm
+            target: aarch64-unknown-linux-gnu
+            archive: tar.gz
+            features: ""
+          - os: macos-26
+            target: aarch64-apple-darwin
+            archive: tar.gz
+            features: "--features metal"
+          - os: macos-26-intel
+            target: x86_64-apple-darwin
+            archive: tar.gz
+            features: ""
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            archive: zip
+            features: ""
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            archive: zip
+            features: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - name: Build release binaries
+        run: cargo build --release --locked --target ${{ matrix.target }} --bin autosub --bin autosub-gui ${{ matrix.features }}
+
+      - name: Package Unix archive
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+          ARCHIVE_DIR="autosub-${VERSION}-${{ matrix.target }}"
+          ARCHIVE_FILE="${ARCHIVE_DIR}.tar.gz"
+
+          mkdir -p "dist/${ARCHIVE_DIR}"
+          cp "target/${{ matrix.target }}/release/autosub" "dist/${ARCHIVE_DIR}/"
+          cp "target/${{ matrix.target }}/release/autosub-gui" "dist/${ARCHIVE_DIR}/"
+          cp README.md "dist/${ARCHIVE_DIR}/"
+
+          tar -C dist -czf "dist/${ARCHIVE_FILE}" "${ARCHIVE_DIR}"
+          rm -rf "dist/${ARCHIVE_DIR}"
+
+          if command -v sha256sum >/dev/null 2>&1; then
+            (cd dist && sha256sum "${ARCHIVE_FILE}" > "${ARCHIVE_FILE}.sha256")
+          else
+            (cd dist && shasum -a 256 "${ARCHIVE_FILE}" > "${ARCHIVE_FILE}.sha256")
+          fi
+
+      - name: Package Windows archive
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:GITHUB_REF -like "refs/tags/*") {
+            $version = $env:GITHUB_REF_NAME
+          } else {
+            $version = "dev-$($env:GITHUB_SHA.Substring(0, 7))"
+          }
+          $archiveDir = "autosub-$version-${{ matrix.target }}"
+          $archiveFile = "$archiveDir.zip"
+
+          New-Item -ItemType Directory -Force -Path "dist/$archiveDir" | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/autosub.exe" "dist/$archiveDir/"
+          Copy-Item "target/${{ matrix.target }}/release/autosub-gui.exe" "dist/$archiveDir/"
+          Copy-Item "README.md" "dist/$archiveDir/"
+
+          Compress-Archive -Path "dist/$archiveDir" -DestinationPath "dist/$archiveFile" -Force
+          Remove-Item -Recurse -Force "dist/$archiveDir"
+
+          $hash = (Get-FileHash -Path "dist/$archiveFile" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $archiveFile" | Out-File -FilePath "dist/$archiveFile.sha256" -Encoding utf8NoBOM
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: autosub-${{ matrix.target }}
+          path: dist/*
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Combine checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          LC_ALL=C sort dist/*.sha256 > dist/SHA256SUMS.txt
+          rm -f dist/*.sha256
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: dist/*

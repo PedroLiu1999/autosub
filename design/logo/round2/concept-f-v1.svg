@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Sub Shift concept</title>
+  <!-- Upper hemisphere (R=96, centered at 121,128) -->
+  <path fill="#111111" d="M 25 128 A 96 96 0 0 1 217 128 Z"/>
+  <!-- Middle cue slice (y=148..180, shifted +16) -->
+  <path fill="#111111" d="M 43.1 148 H 230.9 A 96 96 0 0 1 217.7 180 H 56.3 A 96 96 0 0 1 43.1 148 Z"/>
+  <!-- Lower cue cap (y=200..224, shifted +32) -->
+  <path fill="#111111" d="M 89.5 200 H 216.5 A 96 96 0 0 1 89.5 200 Z"/>
+</svg>

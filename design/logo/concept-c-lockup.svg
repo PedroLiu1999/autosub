@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Lower Third lockup (exploration type)</title>
+  <g id="symbol" transform="translate(16, 16) scale(0.875)">
+    <path fill="#111111" fill-rule="evenodd" d="M 59.8 56 H 220 Q 236 56 233.4 71.8 L 214.6 184.2 Q 212 200 196 200 H 36 Q 20 200 22.6 184.2 L 41.4 71.8 Q 44 56 59.8 56 Z M 58.7 108 H 198.7 L 194.3 134 H 54.3 Z M 51 154 H 147 L 142.7 180 H 46.7 Z"/>
+  </g>
+  <g id="wordmark">
+    <text x="276" y="172" fill="#111111" font-family="'Inter', 'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-3.5">Autosub</text>
+  </g>
+</svg>

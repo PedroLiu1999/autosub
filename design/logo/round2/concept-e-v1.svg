@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Wave to Line concept</title>
+  <!-- Wave-to-line ribbon (thickness 32, r_cap=16): centerline rises (38,118) -> crest (80,68) -> baseline (124,118) -> (218,118) -->
+  <path fill="#111111" d="M 38 102 C 56 102, 60 52, 80 52 C 100 52, 104 102, 124 102 H 218 A 16 16 0 0 1 218 134 H 124 C 94 134, 90 84, 80 84 C 70 84, 66 134, 38 134 A 16 16 0 0 1 38 102 Z"/>
+  <!-- Second timed cue pill underneath (height 32, gap 24) -->
+  <rect x="116" y="158" width="90" height="32" rx="16" fill="#111111"/>
+</svg>

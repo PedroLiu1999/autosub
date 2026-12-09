@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Fast Quotes concept</title>
+  <!-- Left sweeping closing quote: circular head r=38 at (72,92), sweeping tail to (36,204) -->
+  <path fill="#111111" d="M 72 54 A 38 38 0 0 0 34 92 A 38 38 0 0 0 72 130 C 80 162, 64 190, 36 204 C 84 194, 110 152, 110 92 A 38 38 0 0 0 72 54 Z"/>
+  <!-- Right sweeping closing quote: shifted +112 (gap=36 units between heads) -->
+  <path fill="#111111" d="M 184 54 A 38 38 0 0 0 146 92 A 38 38 0 0 0 184 130 C 192 162, 176 190, 148 204 C 196 194, 222 152, 222 92 A 38 38 0 0 0 184 54 Z"/>
+</svg>

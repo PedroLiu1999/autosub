@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256" role="img" aria-labelledby="title">
+  <title id="title">Autosub — Cue A lockup (exploration type)</title>
+  <g id="symbol" transform="translate(16, 16) scale(0.875)">
+    <path fill="#111111" fill-rule="evenodd" d="M 134 32 H 174 L 203.5 142 H 234 L 226 172 H 211.5 L 225.4 224 H 189.4 L 175.5 172 H 79.2 L 58 224 H 22 Z M 151.6 74 L 112.4 142 H 169.8 Z"/>
+    <path fill="#111111" d="M 98 192 H 158 L 150.5 220 H 90.5 Z"/>
+  </g>
+  <g id="wordmark">
+    <text x="276" y="172" fill="#111111" font-family="'Inter', 'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-3.5">Autosub</text>
+  </g>
+</svg>
