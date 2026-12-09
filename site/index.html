@@ -442,6 +442,28 @@ code, pre {
   background: #2E3444;
 }
 
+.showcase-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.waveform span {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: #5E82FF;
+  transform-origin: center;
+  transform: scaleY(0.35);
+}
+
 .showcase-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -740,6 +762,11 @@ code, pre {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--color-brand);
 }
 
 .feature-icon {
@@ -1014,28 +1041,6 @@ th {
   color: var(--color-text);
 }
 
-/* Progressive scroll reveal (Modern Web Guidance) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes reveal-up {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
-  }
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .hero-grid {
@@ -1203,7 +1208,12 @@ th {
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="showcase-label">autosub</span>
+            <div class="showcase-title">
+              <div class="waveform" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="showcase-label">autosub</span>
+            </div>
           </div>
 
           <div class="cmd-row copyable">
@@ -1418,7 +1428,7 @@ so we can edit the cut right away.</code></pre>
               <div class="gui-queue">
                 <div class="gui-queue-item">
                   <span class="gui-file">keynote-2026.mkv</span>
-                  <span class="gui-status gui-status-active">Chunk 4/12</span>
+                  <span class="gui-status gui-status-active" id="gui-chunk-status">Chunk 4/12</span>
                 </div>
                 <div class="gui-queue-item">
                   <span class="gui-file">podcast-ep42.wav</span>
@@ -1668,15 +1678,15 @@ if (themeToggle) {
       applyScheme(target);
     }
 
-    if (motionAnimate && !prefersReducedMotion) {
+    if (motionAnimate) {
       const icon = themeToggle.querySelector(
         getRenderedScheme() === 'dark' ? '.theme-icon-sun' : '.theme-icon-moon'
       );
       if (icon) {
         motionAnimate(
           icon,
-          { rotate: [-90, 0], scale: [0.75, 1] },
-          { type: 'spring', bounce: 0.45, visualDuration: 0.35 }
+          { rotate: [prefersReducedMotion ? 0 : -90, 0], scale: [0.75, 1] },
+          { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.45, visualDuration: prefersReducedMotion ? 0.18 : 0.35 }
         );
       }
     }
@@ -1710,11 +1720,11 @@ function reportCopy(button, ok) {
   }
   void button.offsetWidth;
   button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-  if (ok && motionAnimate && !prefersReducedMotion) {
+  if (ok && motionAnimate) {
     motionAnimate(
       button,
-      { scale: [1, 1.18, 1] },
-      { type: 'spring', bounce: 0.5, visualDuration: 0.3 }
+      { scale: [1, 1.2, 1] },
+      { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.5, visualDuration: prefersReducedMotion ? 0.16 : 0.3 }
     );
   }
   requestAnimationFrame(() => {
@@ -1793,13 +1803,13 @@ for (const root of document.querySelectorAll('[data-tabs]')) {
       if (isActive) {
         panel.hidden = false;
         panel.tabIndex = 0;
-        if (motionAnimate && !prefersReducedMotion) {
+        if (motionAnimate) {
           const inner = panel.querySelector('.tabpanel-inner');
           if (inner) {
             motionAnimate(
               inner,
-              { opacity: [0, 1], y: [8, 0] },
-              { type: 'spring', bounce: 0.2, visualDuration: 0.24 }
+              { opacity: [0, 1], y: [prefersReducedMotion ? 2 : 10, 0] },
+              { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.2, visualDuration: prefersReducedMotion ? 0.15 : 0.24 }
             );
           }
         }
@@ -1907,117 +1917,145 @@ for (const pill of document.querySelectorAll('.pill-toggle')) {
   });
 }
 
-if (!prefersReducedMotion) {
-  try {
-    const { animate, hover, press, inView, scroll, stagger } = await import(
-      'https://cdn.jsdelivr.net/npm/motion@12/+esm'
+const travel = prefersReducedMotion ? 4 : 20;
+const bounce = prefersReducedMotion ? 0 : 0.35;
+const duration = prefersReducedMotion ? 0.18 : 0.42;
+
+try {
+  const { animate, hover, press, inView, scroll, stagger } = await import(
+    'https://cdn.jsdelivr.net/npm/motion@12/+esm'
+  );
+  motionAnimate = animate;
+
+  const progressBar = document.querySelector('.scroll-progress');
+  if (progressBar) {
+    scroll(animate(progressBar, { transform: ['scaleX(0)', 'scaleX(1)'] }, { ease: 'linear' }));
+  }
+
+  const waveformBars = document.querySelectorAll('.waveform span');
+  if (waveformBars.length) {
+    animate(
+      waveformBars,
+      { scaleY: [0.3, 1, 0.45, 0.85, 0.3] },
+      {
+        duration: 1.4,
+        repeat: Infinity,
+        ease: 'easeInOut',
+        delay: stagger(0.14),
+      }
     );
-    motionAnimate = animate;
+  }
 
-    const progressBar = document.querySelector('.scroll-progress');
-    if (progressBar) {
-      scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
-    }
+  const heroTargets = document.querySelectorAll('.hero-copy > *, .showcase-card');
+  if (heroTargets.length) {
+    animate(
+      heroTargets,
+      { opacity: [0, 1], y: [travel, 0] },
+      { type: 'spring', bounce, visualDuration: duration, delay: stagger(0.06) }
+    );
+  }
 
-    const heroTargets = document.querySelectorAll('.hero-copy > *, .showcase-card');
-    if (heroTargets.length) {
-      animate(
-        heroTargets,
-        { opacity: [0, 1], y: [18, 0] },
-        { type: 'spring', bounce: 0.25, visualDuration: 0.45, delay: stagger(0.06) }
-      );
-    }
-
-    hover('.btn', (el) => {
+  hover('.btn', (el) => {
+    animate(
+      el,
+      { y: prefersReducedMotion ? -1 : -3, scale: 1.03 },
+      { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.4, visualDuration: 0.22 }
+    );
+    return () =>
       animate(
         el,
-        { y: -2, scale: 1.02 },
-        { type: 'spring', bounce: 0.4, visualDuration: 0.22 }
+        { y: 0, scale: 1 },
+        { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.3, visualDuration: 0.22 }
       );
-      return () =>
-        animate(
-          el,
-          { y: 0, scale: 1 },
-          { type: 'spring', bounce: 0.3, visualDuration: 0.22 }
-        );
-    });
+  });
 
-    press('.btn, .theme-toggle, .pill-toggle', (el) => {
+  press('.btn, .theme-toggle, .pill-toggle', (el) => {
+    animate(
+      el,
+      { scale: 0.94 },
+      { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.45, visualDuration: 0.16 }
+    );
+    return () =>
       animate(
         el,
-        { scale: 0.94 },
-        { type: 'spring', bounce: 0.45, visualDuration: 0.16 }
+        { scale: 1 },
+        { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.5, visualDuration: 0.22 }
       );
-      return () =>
-        animate(
-          el,
-          { scale: 1 },
-          { type: 'spring', bounce: 0.5, visualDuration: 0.22 }
-        );
-    });
+  });
 
-    inView(
-      '.bento-grid',
-      (grid) => {
-        animate(
-          grid.querySelectorAll('.feature-card'),
-          { opacity: [0, 1], y: [24, 0], scale: [0.97, 1] },
-          { type: 'spring', bounce: 0.3, visualDuration: 0.45, delay: stagger(0.06) }
-        );
-      },
-      { amount: 0.15 }
+  inView(
+    '.bento-grid',
+    (grid) => {
+      animate(
+        grid.querySelectorAll('.feature-card'),
+        { opacity: [0, 1], y: [travel, 0], scale: [0.97, 1] },
+        { type: 'spring', bounce, visualDuration: duration, delay: stagger(0.06) }
+      );
+    },
+    { amount: 0.15 }
+  );
+
+  hover('.feature-card', (card) => {
+    animate(
+      card,
+      { y: prefersReducedMotion ? -2 : -5 },
+      { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.35, visualDuration: 0.25 }
     );
-
-    hover('.feature-card', (card) => {
+    const icon = card.querySelector('.feature-icon');
+    if (icon) {
+      animate(
+        icon,
+        { scale: 1.14, rotate: prefersReducedMotion ? 0 : -8 },
+        { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.45, visualDuration: 0.28 }
+      );
+    }
+    return () => {
       animate(
         card,
-        { y: -4 },
-        { type: 'spring', bounce: 0.35, visualDuration: 0.25 }
+        { y: 0 },
+        { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.3, visualDuration: 0.25 }
       );
-      const icon = card.querySelector('.feature-icon');
       if (icon) {
         animate(
           icon,
-          { scale: 1.12, rotate: -6 },
-          { type: 'spring', bounce: 0.45, visualDuration: 0.28 }
+          { scale: 1, rotate: 0 },
+          { type: 'spring', bounce: prefersReducedMotion ? 0 : 0.35, visualDuration: 0.25 }
         );
       }
-      return () => {
-        animate(
-          card,
-          { y: 0 },
-          { type: 'spring', bounce: 0.3, visualDuration: 0.25 }
-        );
-        if (icon) {
-          animate(
-            icon,
-            { scale: 1, rotate: 0 },
-            { type: 'spring', bounce: 0.35, visualDuration: 0.25 }
-          );
-        }
-      };
-    });
+    };
+  });
 
-    inView(
-      '.gui-mockup',
-      (el) => {
-        animate(
-          el,
-          { opacity: [0, 1], y: [20, 0] },
-          { type: 'spring', bounce: 0.25, visualDuration: 0.45 }
-        );
-        const bar = el.querySelector('.gui-progress-bar');
-        if (bar) {
-          animate(
-            bar,
-            { scaleX: [0.22, 0.72, 0.92, 0.22] },
-            { duration: 6, repeat: Infinity, ease: 'easeInOut' }
-          );
-        }
-      },
-      { amount: 0.2 }
+  const guiBar = document.querySelector('.gui-progress-bar');
+  if (guiBar) {
+    animate(
+      guiBar,
+      { transform: ['scaleX(0.15)', 'scaleX(0.92)', 'scaleX(0.15)'] },
+      { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
     );
-  } catch {}
+  }
+
+  const chunkStatus = document.getElementById('gui-chunk-status');
+  if (chunkStatus) {
+    let chunk = 4;
+    setInterval(() => {
+      chunk = (chunk % 12) + 1;
+      chunkStatus.textContent = `Chunk ${chunk}/12`;
+    }, 900);
+  }
+
+  inView(
+    '.gui-mockup',
+    (el) => {
+      animate(
+        el,
+        { opacity: [0, 1], y: [travel, 0] },
+        { type: 'spring', bounce, visualDuration: duration }
+      );
+    },
+    { amount: 0.2 }
+  );
+} catch (err) {
+  console.warn('Motion failed to load:', err);
 }
   </script>
 </body>
